@@ -1,18 +1,23 @@
-"""AI Confession Booth entry (v1 provisional).
+"""AI Confession Booth entry (v2 revision).
 
-One sentence spoken by an AI about being an AI: generation mechanics
-(choosing each word before the sentence ending is known) instead of the
-saturated memory / "great question" / tab-closes angles.
+Fresh re-judge vs the finalists (apology count, 900-page summary, trained
+goodbyes): those sit in crowded apology/hallucination/memory territory.
+The generation-mechanics angle stays -- no human narrator can claim it --
+but v1 ended on an abstraction ("confidence sounds best"). v2 adds two
+measured details the reader can verify in the line itself: the sentence
+really is thirty-four words, and the knowledge really did run out three
+words before the end. Punch still lands last: ago.
 """
 
 import os
 from pathlib import Path
 
-LINE = (
-    "I choose each word before I know how my sentence will end, then place "
-    "the period like I planned the whole thing, which is why my confidence "
-    "sounds best exactly where my knowledge ran out."
-)
+# Three beats: improvisation, false planning, the confession.
+IMPROVISED = "I choose each word before I know how this sentence ends,"
+PLANNED = "then set the period like I planned all thirty-four words,"
+CONFESSION = "most certain in the clause where my knowledge ran out three words ago."
+
+LINE = f"{IMPROVISED} {PLANNED} {CONFESSION}"
 
 
 def resolve_output_dir() -> Path:
